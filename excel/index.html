@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es-NI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Control de inventario en Excel para tiendas</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102d36;--mint:#c2fc8d;--paper:#faf9f1;--green:#006454;--line:#bdc9be}
+body{margin:0;font:1rem/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+header,main,section,footer{position:relative;width:min(89%,1190px);margin:auto}
+.cover{position:relative;isolation:isolate;background:radial-gradient(ellipse 60% 92% at 79% 43%,#116451,transparent),#092732;color:var(--paper)}
+.cover:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#b5ffe91a 1px,transparent 1px),linear-gradient(90deg,#b5ffe91a 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(110deg,transparent 25%,black)}
+header,footer,.row,.actions,.quantity,.brand,.download,.preview{display:flex;align-items:center;gap:12px}
+header,footer,.row{justify-content:space-between}
+.header-tools{display:flex;align-items:center;gap:18px}
+header{padding:22px 0;border-bottom:1px solid #ffffff35}
+.brand{font-size:1.21rem;letter-spacing:-.04em;font-weight:700;gap:9px}
+.mark{display:grid;gap:3px;transform:skew(-18deg);margin:0 4px}
+.mark i{width:24px;height:6px;background:var(--mint)}
+.mark i:nth-child(2){width:16px}
+a{color:inherit;text-underline-offset:5px}
+header a,.preview{font-size:.94rem;font-weight:550}
+.lang-switch{display:flex;gap:8px;align-items:center}
+.lang-switch a{padding:5px 9px;border:1px solid #ffffff55;border-radius:999px;text-decoration:none}
+.lang-switch a[aria-current="page"]{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+header a:hover,.preview:hover{color:var(--mint)}
+main{display:grid;grid-template-columns:1fr minmax(404px,44%);gap:5%;align-items:center;padding:clamp(56px,6vw,96px) 0}
+h1,h2,p,figure{margin:0}
+.label,small,.tag{font:600 .77rem/1.4 ui-monospace,monospace;letter-spacing:.095em;text-transform:uppercase}
+.label{color:var(--mint);display:flex;align-items:center;gap:12px}
+.label:before{content:"";width:32px;height:2px;background:currentColor}
+h1{font-size:clamp(4rem,7.8vw,6.6rem);line-height:.99;letter-spacing:-.078em;margin:.25em 0}
+h1 em{display:block;font:italic 1.13em/.97 Georgia,"Times New Roman",serif;color:var(--mint);letter-spacing:-.065em}
+.intro p{font-size:clamp(1.04rem,1.4vw,1.22rem);color:#d4e4e3;max-width:38ch;text-wrap:pretty}
+.actions{flex-wrap:wrap;gap:14px 25px;margin:32px 0 14px}
+.download{padding:15px 22px;background:var(--mint);color:var(--ink);font-weight:720;text-decoration:none;border-radius:8px;transition:transform .2s}
+.download:hover{background:#dcffbd;transform:translateY(-2px)}
+.intro small{display:block;color:#afcac9;font-weight:400;text-transform:none;letter-spacing:.02em}
+.ticket{background:var(--paper);color:var(--ink);padding:30px clamp(20px,2.6vw,40px) 27px;position:relative;box-shadow:0 24px 48px #00191555;border-radius:5px 5px 0 0;transform:rotate(1.5deg);margin:0 8px}
+.ticket:after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:11px;background:linear-gradient(135deg,var(--paper) 50%,transparent 51%) 0 0/20px 20px,linear-gradient(-135deg,var(--paper) 50%,transparent 51%) 0 0/20px 20px}
+.tag{color:var(--green);display:flex;align-items:center;gap:8px}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:#078268}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #ff9e46;outline-offset:4px}
+#reset{font-size:.88rem;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+h2{letter-spacing:-.05em;line-height:1.06;font-size:clamp(2rem,3vw,2.65rem)}
+.ticket h2{margin:7px 0 10px}
+.ticket p{font-size:.95rem;color:#445b5f}
+.items{margin:24px 0 18px;border-bottom:2px dashed var(--line)}
+.item,.head{display:grid;grid-template-columns:1fr 124px 20%;align-items:center;gap:6px;text-align:right}
+.head{padding-bottom:8px;color:#496260;font-size:.69rem;letter-spacing:.065em;text-transform:uppercase;font-weight:700}
+.head span:first-child,.item b{text-align:left}
+.head span:nth-child(2){text-align:center}
+.item{border-top:1px solid var(--line);padding:10px 0;font-size:.96rem}
+.quantity{gap:0;justify-content:space-between;background:#e7eee4;border-radius:9px;font-variant-numeric:tabular-nums;font-weight:650}
+.quantity button{height:44px;width:44px;color:var(--green);font-size:1.32rem;border-radius:8px}
+button:not(:disabled):hover{background:#cbe7cd}
+.buy{font:700 1.2rem monospace;color:var(--green)}
+.total strong{font-size:clamp(1.52rem,2.4vw,2rem);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.total{align-items:baseline}
+.bottom{margin-top:19px;color:#496260}
+.barcode{height:26px;width:96px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 7px,var(--ink) 7px 11px,transparent 11px 14px,var(--ink) 14px 15px,transparent 15px 17px)}
+section{display:grid;grid-template-columns:32% 1fr;gap:7%;align-items:center;padding:80px 0}
+section .label{color:var(--green);margin-bottom:20px}
+section p{margin:20px 0;color:#3f585e}
+section a{color:var(--green);font-weight:650}
+img{display:block;width:100%;height:auto;box-shadow:0 14px 46px #15373018;border:1px solid #dde1d8}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:.89rem;flex-wrap:wrap}
+@media(max-width:930px){
+main,section{grid-template-columns:1fr;gap:44px;width:min(90%,560px);padding:44px 0 56px}
+h1{font-size:clamp(3.2rem,12vw,5rem)}
+h1 em{display:inline;white-space:nowrap}
+.ticket{transform:none;margin:0}
+.actions{margin-top:24px}
+section{gap:20px}
+}
+@media(max-width:480px){
+header{padding:16px 0}.brand{font-size:1.02rem}header a{font-size:.84rem}
+.ticket{padding:14px}.ticket p{font-size:.89rem}
+.head,.item{grid-template-columns:1fr 112px 51px;gap:4px}
+.head{font-size:.61rem;letter-spacing:0}.item{font-size:.86rem}
+.actions{gap:16px}.download{padding:14px}.preview{padding:10px 0}
+.bottom small{font-size:.64rem}.barcode{width:64px}
+.total{flex-wrap:wrap;gap:4px}.tag{font-size:.67rem}
+}
+@media(prefers-reduced-motion:no-preference){
+.ticket{animation:arrive .55s ease-out}
+@keyframes arrive{from{translate:0 15px}}
+.buy{transition:color .2s}
+}
+@media(prefers-reduced-motion:reduce){.download{transition:none}.download:hover{transform:none}}
+html:has(#visor[open]){overflow:hidden}
+#visor{width:fit-content;max-width:96vw;max-height:94dvh;padding:0;border:0;border-radius:14px;background:white;color:var(--ink);overflow:hidden}
+#visor::backdrop{background:#031c25de}
+#visor .barra{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:var(--ink);gap:5px}
+#visor button{font:600 .93rem system-ui;color:white;background:transparent;min-height:44px;padding:0 12px;border:0;border-radius:9px;cursor:pointer}
+#visor #cerrar{color:var(--ink);background:var(--mint)}
+#visor button:focus-visible{outline:2px solid white;outline-offset:2px}
+#lienzo{overflow:auto;overscroll-behavior:contain;max-height:calc(94dvh - 56px);width:min(96vw,1360px,calc(150dvh - 90px))}
+#lienzo img{border:0;box-shadow:none;cursor:zoom-in}
+#lienzo.grande img{width:max(160%,900px);max-width:none;cursor:zoom-out}
+</style>
+<div class="cover">
+<header>
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>EA Soluciones</div>
+<div class="header-tools"><div class="lang-switch" aria-label="Selector de idioma"><a href="index.html" aria-current="page">Español</a><a href="en.html">English</a></div><a href="Vista.png" data-scroll>Ver la hoja ↓</a>
+</div></header>
+<main>
+<div class="intro">
+<div class="label">Inventario en Excel</div>
+<h1>Inventario <em>al día.</em></h1>
+<p>Ingresá lo que tenés en tienda y Excel te dice cuánto comprar de cada producto y cuánto vas a gastar.</p>
+<div class="actions">
+<a class="download" href="Reposicion.xlsx" download><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Descargar Excel</a>
+<a class="preview" href="Vista.png" aria-haspopup="dialog">Ampliar captura</a>
+</div>
+<small>Descargá el archivo .xlsx con datos de ejemplo.</small>
+</div>
+<article class="ticket" aria-label="Simulador de reposición">
+<div class="row"><span class="tag" id="mode">Ejemplo de compra</span><button id="reset" hidden>Reiniciar</button></div>
+<h2>Lista de compra</h2>
+<p id="tip">Tres productos por debajo del objetivo.</p>
+<div class="items">
+<div class="head"><span>Producto</span><span>En tienda</span><span>Comprar</span></div>
+<div class="item"><b>Café molido</b><div class="quantity">4</div><span class="buy">8</span></div>
+<div class="item"><b>Cacao en polvo</b><div class="quantity">6</div><span class="buy">4</span></div>
+<div class="item"><b>Leche entera</b><div class="quantity">3</div><span class="buy">12</span></div>
+</div>
+<div class="row total" role="status"><span id="units">24 unidades</span><strong id="amount">C$2,282.00</strong></div>
+<div class="row bottom"><small>Precios en córdobas sin transporte</small><span class="barcode" aria-hidden="true"></span></div>
+</article>
+</main>
+</div>
+<section id="hoja" tabindex="-1" aria-labelledby="title">
+<div>
+<div class="label">Dentro del archivo</div>
+<h2 id="title">De la tienda a la orden de compra</h2>
+<p>La hoja incluye seis productos. Editá las celdas azules y filtrá la columna «Comprar» para ver solo los faltantes.</p>
+<p>Probá subir el café de 4 a 12 unidades. El pedido baja a 16 unidades y el costo a <b>C$962.00</b>.</p>
+<a href="Reposicion.xlsx" download>Descargar la hoja original ↓</a>
+</div>
+<a href="Vista.png"><img src="Vista.png" width="2629" height="1622" alt="Ampliar la hoja original: 8 cafés, 4 cacaos y 12 leches. El té, el azúcar y la canela ya alcanzan el objetivo."></a>
+</section>
+<footer><b>EA Soluciones</b><span>Ejemplo de una tienda ficticia en Nicaragua</span></footer>
+<dialog id="visor" aria-label="Lista de reposición en Excel">
+  <div class="barra">
+    <button id="zoom" aria-controls="lienzo">Ampliar</button>
+    <button id="cerrar" autofocus>Cerrar ×</button>
+  </div>
+  <div id="lienzo" tabindex="0" role="region" aria-label="Vista de la hoja">
+    <img src="Vista.png" alt="Lista de reposición de seis productos. Hay que comprar 24 unidades por C$2,282.00.">
+  </div>
+</dialog>
+<script>
+const get=id=>document.getElementById(id);
+document.querySelector('[data-scroll]').href='#hoja';
+const visor=get('visor'), lienzo=get('lienzo');
+function ajustar(grande){
+  lienzo.classList.toggle('grande',grande);
+  get('zoom').textContent=grande?'Reducir':'Ampliar';
+  lienzo.scrollTo(0,0);
+}
+for(const enlace of document.querySelectorAll('a[href="Vista.png"]')){
+  enlace.setAttribute('aria-haspopup','dialog');
+  enlace.onclick=e=>{
+    if(!visor.showModal||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    visor.showModal();
+    ajustar(innerWidth<680);
+  };
+}
+get('zoom').onclick=lienzo.querySelector('img').onclick=()=>ajustar(!lienzo.classList.contains('grande'));
+get('cerrar').onclick=()=>visor.close();
+visor.onclick=e=>{if(e.target===visor)visor.close()};
+const money=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const products=[...document.querySelectorAll('.item')].map((row,i)=>{
+  const [target,cents]=[[12,16500],[10,12500],[15,3850]][i];
+  const box=row.querySelector('.quantity'), initial=Number(box.textContent);
+  const stock=document.createElement('span');
+  const buttons=[-1,1].map(delta=>{
+    const button=document.createElement('button');
+    button.textContent=delta<0?'−':'+';
+    button.setAttribute('aria-label',(delta<0?'Quitar':'Sumar')+' una unidad en tienda: '+row.querySelector('b').textContent);
+    button.onclick=()=>{products[i].value+=delta;render()};
+    return button;
+  });
+  box.replaceChildren(buttons[0],stock,buttons[1]);
+  return {initial,value:initial,target,cents,buttons,stock,buy:row.querySelector('.buy')};
+});
+function render(){
+  let units=0,total=0;
+  for(const p of products){
+    const missing=Math.max(0,p.target-p.value);
+    p.buttons[0].disabled=p.value===0;
+    p.buttons[1].disabled=p.value===99;
+    p.stock.textContent=p.value;
+    p.buy.textContent=missing;
+    units+=missing;total+=missing*p.cents;
+  }
+  get('units').textContent=units+(units===1?' unidad':' unidades');
+  get('amount').textContent='C$'+money.format(total/100);
+}
+get('reset').onclick=()=>{for(const p of products)p.value=p.initial;render()};
+get('reset').hidden=false;
+get('mode').textContent='Probá el cálculo';
+get('tip').textContent='Ajustá las existencias con − y +. La descarga conserva los valores originales.';
+render();
+</script>
+</html>
