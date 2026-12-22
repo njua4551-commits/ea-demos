@@ -1,0 +1,109 @@
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+.portfolio{--paper:#190e30;--ink:#fff7ec;--accent:#ffa481}
+.hotel{--paper:#f8f4ea;--ink:#203d34;--accent:#345546;--soft:#e5e8db}
+.clinica{--paper:#fff;--ink:#103955;--accent:#006b69;--soft:#e2f6f3}
+.tienda{--paper:#faf9f5;--ink:#161616;--accent:#151515;--soft:#efeee8}
+.frame{width:min(91%,1160px);margin:auto}
+main{padding-bottom:clamp(44px,6vw,90px)}
+main img{display:block;width:100%;object-fit:cover}
+main a{color:inherit;text-underline-offset:5px}
+main button,main input,main select{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;min-height:44px}
+main :focus-visible{outline:3px solid #be4a14;outline-offset:4px}
+main :is(h1,h2,h3,p){margin:0}
+main :is(h1,h2,h3){line-height:1.06;letter-spacing:-.045em;text-wrap:balance}
+main h1{font-size:clamp(2.8rem,6vw,5.6rem)}
+main h2{font-size:clamp(1.9rem,3.4vw,3.25rem)}
+main small{font:700 .78rem/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase}
+main p{max-width:58ch;margin:18px 0}
+.portfolio h1{font-size:clamp(2.4rem,5.4vw,4.5rem);margin-top:clamp(30px,4vw,60px)}
+.lead{color:#e7dbf6;font-size:1.16rem;max-width:68ch}
+.projects,.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.project{text-decoration:none}
+.project img{border-radius:18px;aspect-ratio:1.32;margin-bottom:20px}
+.project small,.project:hover h2{color:var(--accent)}
+.project h2{font-size:clamp(1.6rem,2.6vw,2.25rem);margin:8px 0}
+.project p{margin:12px 0;color:#e7dbf6}
+.note{font-size:.94rem;color:#d7cbe5;margin:30px 0 0}
+.mast,.filters,.products article>div,.line{display:flex;align-items:center;gap:18px}
+.mast{min-height:86px;justify-content:space-between}
+.mast b{margin-right:auto;letter-spacing:-.055em;font-size:1.65rem;line-height:1}
+.mast a{font-size:.96rem;font-weight:650;display:flex;align-items:center;min-height:44px}
+main .action,main #again{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;min-height:46px;background:var(--accent);color:white;text-decoration:none;font:650 1rem/1.4 system-ui}
+main button:hover,main .action:hover{filter:brightness(.88);text-decoration:underline;text-underline-offset:4px}
+main button:disabled{opacity:.56;cursor:default}
+main section{scroll-margin-top:16px}
+.panel,#collection,#care,.room{margin-top:clamp(40px,6vw,80px)}
+.panel{background:var(--soft);padding:clamp(19px,3.8vw,52px)}
+.panel form:not([hidden]){display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-top:26px}
+.panel label{display:grid;gap:5px;font-size:.9rem;font-weight:650;flex:1;min-width:162px}
+.panel input,.panel select{background:white;padding:10px 12px;min-width:0;width:100%;border:1px solid #52656380;border-radius:5px;font-size:1rem}
+.panel output{font-weight:700;align-self:center}
+#result{margin-top:20px}
+#result p,#total{white-space:pre-line}
+.hotel :is(h1,h2,.mast b){font-family:Georgia,serif;font-weight:400}
+.hotel .mast b{font-size:2.1rem}
+.coast{background:linear-gradient(90deg,#081f1bde,transparent 95%),url(hotel.webp) center 57%/cover;color:#fffdf4;padding:clamp(78px,10vw,156px) 0}
+.coast h1{margin:22px 0 36px;font-size:clamp(3rem,7vw,7rem)}
+.coast a{display:inline-block;padding:12px 0}
+.room,.clinic,.drop{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.room{gap:6%}
+.room img{aspect-ratio:1.4}
+.room h2{margin-top:12px}
+.room button{display:flex;justify-content:space-between;width:100%;border-top:1px solid #37584870;padding:12px 0;font-weight:650}
+.clinica .mast b,.tiles b,.tiles small{color:var(--accent)}
+.clinica .action,.clinica #again{border-radius:30px}
+.clinic,.clinica .panel{border-radius:30px}
+.clinic{gap:5%;background:var(--soft);padding:clamp(24px,4vw,54px)}
+.clinic img{aspect-ratio:1.05;border-radius:52% 52% 20px 20px}
+.clinic h1{margin-top:15px}
+.tiles button{display:grid;gap:14px;text-align:left;border:1px solid #a6c7c5;border-radius:18px;padding:24px}
+.tiles strong{font-size:1.42rem}
+.tiles button:hover{background:var(--soft);text-decoration:none;filter:none}
+.tienda .mast b,.drop h1{font-weight:950;letter-spacing:-.07em}
+.tienda .mast b{font-size:2.2rem}
+.drop{background:#ffca17;grid-template-columns:42% 58%;overflow:hidden}
+.drop>div{padding:7% 0 7% 12%;z-index:1}
+.drop h1{margin:12px 0 24px;line-height:.95}
+.drop img{aspect-ratio:1.5;mask-image:linear-gradient(90deg,transparent,#000 17%)}
+.filters{margin:18px 0;gap:8px;flex-wrap:wrap}
+.filters button{padding:7px 16px;border:1px solid;border-radius:30px;font-size:.93rem}
+.filters [aria-pressed=true]{background:#161616;color:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.products img{aspect-ratio:1;background:white}
+.products h3{margin-top:16px;font-size:1.2rem}
+.products article>div{justify-content:space-between;gap:5px;flex-wrap:wrap}
+.products button{font-weight:700;text-decoration:underline}
+.line{gap:8px;border-bottom:1px solid #bbb;padding:12px 0;flex-wrap:wrap}
+.line strong{margin-right:auto}
+.line button{width:44px;border:1px solid}
+@media(max-width:850px){
+ .projects,.tiles{gap:16px}
+ .tiles button{padding:14px}
+ .products{grid-template-columns:1fr 1fr}
+ .drop img{aspect-ratio:1.1;object-fit:contain}
+ .panel label{min-width:188px}
+}
+@media(max-width:700px){
+ .projects,.room,.tiles,.clinic{grid-template-columns:1fr;gap:28px}
+ .project img{aspect-ratio:1.8}
+ .mast{min-height:74px;gap:10px}
+ .mast a:not(:last-child){display:none}
+ .mast b,.hotel .mast b,.tienda .mast b{font-size:clamp(1.17rem,5.6vw,1.7rem)}
+ .mast .action{padding:10px 15px;font-size:.94rem}
+ .clinic img{aspect-ratio:1.65;border-radius:14px}
+ .tiles{gap:12px}
+ .tiles button{gap:8px;padding:18px}
+ .drop{grid-template-columns:1fr;position:relative}
+ .drop>div{padding:25px 20px 0}
+ .drop img{aspect-ratio:1.5;mask-image:linear-gradient(transparent,#000 20%);object-fit:contain}
+ .drop h1{margin-bottom:16px;font-size:clamp(3.3rem,13vw,5rem)}
+ .filters button{padding:6px 11px;font-size:.86rem}
+ .products{gap:18px 12px}
+ .products h3{font-size:1.09rem;min-height:2.25em}
+ .products article>div{display:grid;margin-top:8px}
+ .products button{text-align:left}
+ .panel label,.panel .action{width:100%;flex:auto}
+ .line strong{width:100%}
+ .coast{background-image:linear-gradient(90deg,#0e231cd6,#10251e66),url(hotel.webp)}
+}
