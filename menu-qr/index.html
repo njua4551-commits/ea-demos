@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf0">
+  <title>Pedido de prueba en Comal de Oro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Comal de Oro, inicio">
+        <img class="sun" src="sol.png" alt=""><span><b>COMAL</b><small>DE ORO</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="table-pill">Mesa 1</span>
+        <button class="icon-button cart-button" id="cartOpen" type="button" aria-label="Abrir carrito">🛒<i id="cartBadge">0</i></button>
+      </div>
+    </header>
+    <nav class="language-switcher" aria-label="Idioma"><a href="./" aria-current="page">ES</a><a href="./en/">EN</a></nav>
+
+    <section class="hero" aria-label="Bienvenida">
+      <div class="hero-copy"><small>COMAL DE ORO</small><h1>BUEN DÍA</h1><p>Desayunos todo el día</p></div>
+      <div class="pancake-art" aria-hidden="true"><img width="110" src="plato-3.png" alt=""></div>
+    </section>
+
+    <div class="demo-banner"><strong>DEMO PÚBLICA</strong><span>Este pedido es simulado y no se envía a ningún restaurante.</span></div>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar un plato o bebida..." autocomplete="off"></label>
+    <div class="notice"><span>🍴</span><span>Pide desde tu mesa. <em>Esta demo no procesa pagos.</em></span><button id="noticeClose" type="button" aria-label="Cerrar aviso">×</button></div>
+
+    <nav class="categories" aria-label="Categorías" id="categories"></nav>
+    <section class="menu-section">
+      <div class="section-title"><h2 id="sectionTitle">PANQUEQUES</h2><span id="sectionCount"></span></div>
+      <div id="menu" class="menu-list"></div>
+    </section>
+
+    <footer class="site-footer">¿Te gustaría un menú así? <a href="https://www.instagram.com/easoluciones.ni/" target="_blank" rel="noreferrer">@easoluciones.ni</a></footer>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="cartTitle">
+    <div class="drawer-backdrop" id="drawerClose"></div>
+    <section class="drawer-panel">
+      <div class="drawer-head"><span class="basket">♜</span><div><h2 id="cartTitle">Tu pedido</h2><p>Revisá el pedido de la mesa 1</p></div><button class="close" id="drawerCloseBtn" type="button" aria-label="Cerrar carrito">×</button></div>
+      <div id="cartItems" class="cart-items"></div>
+      <button class="upsell" type="button" data-category="Licuados">☕ ¿Algo de tomar? Ver licuados</button>
+      <label class="note"><span>↗</span> Agregar una nota para cocina<textarea id="note" maxlength="120" placeholder="Ej: sin azúcar, por favor"></textarea></label>
+      <div class="totals"><div>Subtotal <b id="subtotal">C$0.00</b></div><div>Servicio (5%) <b id="service">C$0.00</b></div><hr><strong>Total <b id="total">C$0.00</b></strong></div>
+      <div class="drawer-foot"><strong>Total del pedido <b id="footerTotal">C$0.00</b></strong><button id="sendOrder" class="primary" type="button">➤ &nbsp; Enviar simulado</button></div>
+    </section>
+  </aside>
+
+  <div class="modal" id="confirmation" aria-hidden="true">
+    <div class="modal-card">
+      <div class="success-mark">✓</div><h2>Simulación completada</h2><p>Pedido de prueba <b id="orderNumber">#1</b></p>
+      <div class="status"><span class="active">✓<small>Enviado</small></span><span class="active">♟<small>En cocina</small></span><span>♙<small>En tu mesa</small></span></div>
+      <div class="modal-actions"><button id="continue" type="button">Seguir pidiendo</button><button id="restart" class="primary" type="button">Reiniciar demo</button></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

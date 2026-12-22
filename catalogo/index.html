@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menú de muestra de Café La Esquina</title>
+  <style>
+    :root { --ink:#2b211b; --muted:#75675d; --paper:#fffaf2; --cream:#f4ead9; --line:#ded0bf; --coffee:#6f4028; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--cream); font:16px/1.45 system-ui,sans-serif; }
+    .wrap { max-width:760px; margin:auto; padding:20px 16px 42px; }
+    .hero { padding:28px 0 22px; border-bottom:1px solid var(--line); }
+    .languages { display:flex; gap:8px; justify-content:flex-end; }
+    .languages a { color:var(--coffee); border:1px solid var(--line); border-radius:999px; padding:6px 10px; font-size:.85rem; text-decoration:none; }
+    .languages a[aria-current="page"] { color:white; background:var(--coffee); border-color:var(--coffee); }
+    h1 { margin:8px 0 12px; font:700 clamp(2.2rem,8vw,4rem)/.95 Georgia,serif; }
+    .hero p,.item p,.summary p { margin:0; color:var(--muted); }
+    .items { display:grid; gap:12px; margin:24px 0; }
+    .item { display:grid; grid-template-columns:1fr auto; gap:15px; padding:15px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+    .item h2 { margin:0 0 5px; font:700 1.2rem Georgia,serif; }
+    .price { color:var(--coffee) !important; font-weight:800; }
+    .controls { display:flex; align-items:center; gap:8px; margin-top:12px; }
+    .round { width:40px; height:40px; border:1px solid #b9a898; border-radius:50%; background:#fffdf9; font-size:1.3rem; }
+    .round:focus-visible,.copy:focus-visible { outline:3px solid #e4a653; outline-offset:2px; }
+    .qty { min-width:38px; text-align:center; font-weight:800; }
+    .summary { position:sticky; bottom:12px; padding:16px; border-radius:13px; color:white; background:var(--ink); }
+    .summary p { color:#f2dfcb; }
+    .total { font-size:1.28rem; font-weight:800; }
+    .line { margin-top:10px !important; white-space:pre-line; font-size:.92rem; }
+    .copy { width:100%; min-height:48px; margin-top:12px; padding:13px; border:0; border-radius:9px; color:var(--ink); background:#d2a064; font-weight:800; }
+    .note { margin-top:8px !important; font-size:.8rem; }
+    @media (min-width:620px) { .items { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <nav class="languages" aria-label="Idioma"><a href="./" aria-current="page">ES</a><a href="./en/">EN</a></nav>
+      <h1 id="shop-title"></h1>
+      <p>Probá el menú de esta cafetería ficticia: elegí cantidades y revisá el total.</p>
+    </header>
+    <section class="items" id="items"></section>
+    <section class="summary" aria-live="polite">
+      <div class="total">Total: <span id="total">C$ 0.00</span></div>
+      <p id="detail">Aún no has elegido productos.</p>
+      <p id="lines" class="line"></p>
+      <p class="note">Podés copiar el pedido para probar. No se envía por WhatsApp.</p>
+      <button class="copy" id="copy" type="button" disabled>Copiar resumen del pedido</button>
+      <p id="confirmation" class="note" role="status"></p>
+    </section>
+  </main>
+  <script>
+    const shop = {
+      name: "Café La Esquina",
+      products: [
+        { name: "Pan de canela", price: 12550 },
+        { name: "Café de olla", price: 4000 }
+      ]
+    };
+    const quantities = shop.products.map(() => 0);
+    const money = (cents) => "C$ " + (cents / 100).toLocaleString("es-NI", {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
+    const getLines = () => shop.products.map((product, index) =>
+      quantities[index] ? quantities[index] + " × " + product.name + " — " +
+        money(product.price * quantities[index]) : "").filter(Boolean);
+    function draw() {
+      document.getElementById("shop-title").textContent = shop.name;
+      const items = document.getElementById("items");
+      items.replaceChildren();
+      shop.products.forEach((product, index) => {
+        const item = document.createElement("article");
+        item.className = "item";
+        item.innerHTML = `<div>
+          <h2></h2><p class="price"></p><div class="controls">
+            <button class="round" type="button" data-index="${index}" data-delta="-1"
+              aria-label="Quitar una unidad">−</button>
+            <span class="qty" aria-label="Cantidad"></span>
+            <button class="round" type="button" data-index="${index}" data-delta="1"
+              aria-label="Agregar una unidad">+</button>
+          </div>
+        </div>`;
+        item.querySelector("h2").textContent = product.name;
+        item.querySelector(".price").textContent = money(product.price);
+        item.querySelector(".qty").textContent = quantities[index];
+        items.append(item);
+      });
+      const total = shop.products.reduce((sum, product, index) =>
+        sum + product.price * quantities[index], 0);
+      const units = quantities.reduce((sum, quantity) => sum + quantity, 0);
+      document.getElementById("total").textContent = money(total);
+      document.getElementById("detail").textContent = units
+        ? units + (units === 1 ? " unidad" : " unidades") : "Aún no has elegido productos.";
+      document.getElementById("lines").textContent = getLines().join("\n");
+      document.getElementById("copy").disabled = !total;
+      document.querySelectorAll("[data-index]").forEach((button) => {
+        button.onclick = () => {
+          const index = Number(button.dataset.index);
+          quantities[index] = Math.max(0, quantities[index] + Number(button.dataset.delta));
+          draw();
+        };
+      });
+    }
+    document.getElementById("copy").onclick = async () => {
+      const total = shop.products.reduce((sum, product, index) =>
+        sum + product.price * quantities[index], 0);
+      const text = "Pedido de " + shop.name + "\n\n" + getLines().join("\n") +
+        "\n\nTotal: " + money(total);
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("confirmation").textContent =
+          "Resumen copiado. No se abrió WhatsApp ni se contactó a nadie.";
+      } catch {
+        document.getElementById("confirmation").textContent =
+          "No se pudo copiar; selecciona el resumen visible y cópialo manualmente.";
+      }
+    };
+    draw();
+  </script>
+</body>
+</html>
