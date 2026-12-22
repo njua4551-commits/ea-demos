@@ -15,7 +15,7 @@
       </a>
       <div class="top-actions">
         <span class="table-pill">Mesa 1</span>
-        <button class="icon-button cart-button" id="cartOpen" type="button" aria-label="Abrir carrito">🛒<i id="cartBadge">0</i></button>
+        <button class="icon-button cart-button" id="cartOpen" type="button" aria-label="Abrir carrito"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h3l3 12h11l3-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><i id="cartBadge">0</i></button>
       </div>
     </header>
 
@@ -26,7 +26,7 @@
     </section>
 
     <div class="demo-banner"><strong>DEMO</strong><span>Armá un pedido de prueba. No se envía ni se cobra.</span></div>
-    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar un plato o bebida..." autocomplete="off"></label>
+    <label class="search"><span aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></span><input aria-label="Buscar en el menú" id="search" type="search" placeholder="Buscar un plato o bebida..." autocomplete="off"></label>
     <div hidden class="notice"><span>🍴</span><span>Pide desde tu mesa. <em>Esta demo no procesa pagos.</em></span><button id="noticeClose" type="button" aria-label="Cerrar aviso">×</button></div>
 
     <nav class="categories" aria-label="Categorías" id="categories"></nav>
@@ -38,10 +38,10 @@
 
   </main><div class="ea-end"><div><div><b>Un menú digital para tu restaurante con categorías, extras y pedidos por mesa.</b><span>Consultas por Instagram · @easoluciones.ni</span></div><a class="ea-contact" href="https://www.instagram.com/easoluciones.ni/" target="_blank" rel="noreferrer">Quiero un menú QR ↗</a></div></div>
 
-  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="cartTitle">
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cartTitle">
     <div class="drawer-backdrop" id="drawerClose"></div>
     <section class="drawer-panel">
-      <div class="drawer-head"><span class="basket">🛒</span><div><h2 id="cartTitle">Tu pedido</h2><p>Revisá el pedido de la mesa 1</p></div><button class="close" id="drawerCloseBtn" type="button" aria-label="Cerrar carrito">×</button></div>
+      <div class="drawer-head"><span class="basket"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h3l3 12h11l3-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span><div><h2 id="cartTitle">Tu pedido</h2><p>Revisá el pedido de la mesa 1</p></div><button class="close" id="drawerCloseBtn" type="button" aria-label="Cerrar carrito">×</button></div>
       <div id="cartItems" class="cart-items"></div>
       <button class="upsell" type="button" data-category="Licuados">☕ ¿Algo de tomar? Ver licuados</button>
       <label class="note"><span>↗</span> Agregar una nota para cocina<textarea id="note" maxlength="120" placeholder="Ej: sin azúcar, por favor"></textarea></label>
@@ -50,13 +50,14 @@
     </section>
   </aside>
 
-  <div class="modal" id="confirmation" aria-hidden="true">
+  <div class="modal" id="confirmation" role="dialog" aria-modal="true" aria-labelledby="done" aria-hidden="true">
     <div class="modal-card">
-      <div class="success-mark">✓</div><h2>Simulación completada</h2><p>Pedido de prueba <b id="orderNumber">#1</b></p>
-      <div class="status"><span class="active">✓<small>Enviado</small></span><span class="active">♟<small>En cocina</small></span><span>♙<small>En tu mesa</small></span></div>
+      <div class="success-mark">✓</div><h2 id="done">Simulación completada</h2><p>Pedido de prueba <b id="orderNumber">#1</b></p>
+      <div class="status"><span class="active">✓<small>Enviado</small></span><span class="active">✓<small>En cocina</small></span><span>○<small>En tu mesa</small></span></div>
       <a class="ea-contact" href="https://www.instagram.com/easoluciones.ni/" target="_blank" rel="noreferrer">Quiero un menú QR ↗</a><div class="modal-actions"><button id="continue" type="button">Seguir pidiendo</button><button id="restart" class="primary" type="button">Reiniciar demo</button></div>
     </div>
   </div>
   <script src="app.js"></script>
+<script src="events.js"></script>
 </body>
 </html>
