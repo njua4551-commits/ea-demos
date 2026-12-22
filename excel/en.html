@@ -117,7 +117,7 @@ html:has(#visor[open]){overflow:hidden}
 <div class="intro">
 <div class="label">Inventory in Excel</div>
 <h1>Inventory <em>up to date.</em></h1>
-<p>Enter your store stock and Excel tells you how much to buy of each product and how much you will spend.</p>
+<p>Enter what’s on your shelves. Excel calculates how many units to order and what they’ll cost.</p>
 <div class="actions">
 <a class="download" href="Replenishment.xlsx" download><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Download Excel</a>
 <a class="preview" href="Vista-en.png" aria-haspopup="dialog">Enlarge preview</a>
@@ -211,7 +211,7 @@ function render(){
 get('reset').onclick=()=>{for(const p of products)p.value=p.initial;render()};
 get('reset').hidden=false;
 get('mode').textContent='Try the calculation';
-get('tip').textContent='Adjust stock with − and +. The download keeps the original values.';
+get('tip').textContent='Press + next to coffee to see the cost drop. The download keeps the original values.';
 render();
 </script>
 </html>

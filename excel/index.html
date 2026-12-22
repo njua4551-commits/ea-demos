@@ -117,7 +117,7 @@ html:has(#visor[open]){overflow:hidden}
 <div class="intro">
 <div class="label">Inventario en Excel</div>
 <h1>Inventario <em>al día.</em></h1>
-<p>Ingresá lo que tenés en tienda y Excel te dice cuánto comprar de cada producto y cuánto vas a gastar.</p>
+<p>Anotá cuántas unidades te quedan. Excel calcula cuántas comprar y cuánto cuesta reponerlas.</p>
 <div class="actions">
 <a class="download" href="Reposicion.xlsx" download><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Descargar Excel</a>
 <a class="preview" href="Vista.png" aria-haspopup="dialog">Ampliar captura</a>
@@ -211,7 +211,7 @@ function render(){
 get('reset').onclick=()=>{for(const p of products)p.value=p.initial;render()};
 get('reset').hidden=false;
 get('mode').textContent='Probá el cálculo';
-get('tip').textContent='Ajustá las existencias con − y +. La descarga conserva los valores originales.';
+get('tip').textContent='Tocá + en el café y fijate cómo baja el costo. La descarga conserva los datos originales.';
 render();
 </script>
 </html>

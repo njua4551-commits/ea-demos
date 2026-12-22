@@ -25,9 +25,9 @@
       <div class="pancake-art" aria-hidden="true"><img width="110" src="plato-3.png" alt=""></div>
     </section>
 
-    <div class="demo-banner"><strong>DEMO PÚBLICA</strong><span>Este pedido es simulado y no se envía a ningún restaurante.</span></div>
+    <div class="demo-banner"><strong>DEMO</strong><span>Armá un pedido de prueba. No se envía ni se cobra.</span></div>
     <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar un plato o bebida..." autocomplete="off"></label>
-    <div class="notice"><span>🍴</span><span>Pide desde tu mesa. <em>Esta demo no procesa pagos.</em></span><button id="noticeClose" type="button" aria-label="Cerrar aviso">×</button></div>
+    <div hidden class="notice"><span>🍴</span><span>Pide desde tu mesa. <em>Esta demo no procesa pagos.</em></span><button id="noticeClose" type="button" aria-label="Cerrar aviso">×</button></div>
 
     <nav class="categories" aria-label="Categorías" id="categories"></nav>
     <section class="menu-section">
@@ -41,7 +41,7 @@
   <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="cartTitle">
     <div class="drawer-backdrop" id="drawerClose"></div>
     <section class="drawer-panel">
-      <div class="drawer-head"><span class="basket">♜</span><div><h2 id="cartTitle">Tu pedido</h2><p>Revisá el pedido de la mesa 1</p></div><button class="close" id="drawerCloseBtn" type="button" aria-label="Cerrar carrito">×</button></div>
+      <div class="drawer-head"><span class="basket">🛒</span><div><h2 id="cartTitle">Tu pedido</h2><p>Revisá el pedido de la mesa 1</p></div><button class="close" id="drawerCloseBtn" type="button" aria-label="Cerrar carrito">×</button></div>
       <div id="cartItems" class="cart-items"></div>
       <button class="upsell" type="button" data-category="Licuados">☕ ¿Algo de tomar? Ver licuados</button>
       <label class="note"><span>↗</span> Agregar una nota para cocina<textarea id="note" maxlength="120" placeholder="Ej: sin azúcar, por favor"></textarea></label>

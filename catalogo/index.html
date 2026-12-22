@@ -30,14 +30,36 @@
     .copy { width:100%; min-height:48px; margin-top:12px; padding:13px; border:0; border-radius:9px; color:var(--ink); background:#d2a064; font-weight:800; }
     .note { margin-top:8px !important; font-size:.8rem; }
     @media (min-width:620px) { .items { grid-template-columns:1fr 1fr; } }
-  </style>
+
+ body{background:linear-gradient(175deg,#f9f2e8,#eee0cc);min-height:100vh}
+ .wrap{padding-top:16px}
+ .hero{position:relative;padding:16px 0 22px}
+ .languages a{min-width:40px;min-height:36px;display:grid;place-items:center}
+ .hero small{display:block;color:var(--coffee);font-weight:800;letter-spacing:.1em;margin:0 0 12px;text-transform:uppercase;font-size:12px}
+ .languages{position:absolute;right:0;top:4px}
+ .hero p{color:#604f42}
+ .item{display:block;box-shadow:0 3px 0 #63331a0a}
+ .item>div{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
+ .item h2{font-size:1.1rem}
+ .controls{grid-area:1/2/3/3;gap:3px;margin:0}
+ .qty{min-width:26px}
+ .round{width:42px;height:42px;color:var(--coffee)}
+ .round:last-child{background:var(--coffee);color:white;border-color:transparent}
+ .item:focus-within{border-color:var(--coffee)}
+ .summary{position:static;box-shadow:0 10px 25px #4d301b1c;padding:20px}
+ .copy:disabled{background:#493b31;color:#ded2c6;cursor:not-allowed}
+ .copy:enabled{background:#ffd398}
+ .summary p:empty{display:none}
+ @media(min-width:620px) and (max-width:710px){.items{grid-template-columns:1fr}}
+ @media(max-width:355px){.item>div{display:block}.controls{margin-top:10px;justify-content:space-between}.hero small{font-size:10px}}
+ </style>
 </head>
 <body>
   <main class="wrap">
     <header class="hero">
       <nav class="languages" aria-label="Idioma"><a href="./" aria-current="page">ES</a><a href="./en/">EN</a></nav>
-      <h1 id="shop-title"></h1>
-      <p>Probá el menú de esta cafetería ficticia: elegí cantidades y revisá el total.</p>
+      <small>Pedido de prueba</small><h1 id="shop-title"></h1>
+      <p>Sumá productos con el botón +. Revisá el total y copiá el pedido.</p>
     </header>
     <section class="items" id="items"></section>
     <section class="summary" aria-live="polite">
