@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23092732'/%3E%3Cpath fill='%23c2fc8d' d='M10 6h18l-2 5H8zM8 14h12l-2 5H6zM6 22h18l-2 5H4z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20-300%201280%201280%22%3E%3Crect%20y%3D%22-300%22%20width%3D%221280%22%20height%3D%221280%22%20rx%3D%22220%22%20fill%3D%22%23092732%22%2F%3E%3Cg%20transform%3D%22translate%2818%20146%29%20scale%284.95%29%22%3E%3Cpath%20transform%3D%22translate%2813%200%29%20skewX%28-7%29%22%20fill-rule%3D%22evenodd%22%20fill%3D%22%23FFF7EC%22%20d%3D%22M29%2066C35%2081%2061%2082%2077%2063L100%2034C113%2017%20125%201%20153%201Q202%201%20202%2051V99H174V89C158%20107%20119%20104%20105%2074L124%2052C125%2083%20174%2082%20174%2051C174%2024%20142%2019%20126%2040L99%2075C82%2097%2066%20102%2048%20102C19%20102%20-1%2081%20-1%2052C-1%2023%2021%201%2052%201C73%201%2089%2012%2096%2027L78%2050L29%2066ZM26%2047L65%2033C53%2018%2028%2026%2026%2047Z%22%2F%3E%3Cpath%20transform%3D%22translate%28230%20-5%29%20rotate%2814%29%20scale%28.84%29%22%20fill%3D%22%23FF572D%22%20d%3D%22M-5%20-24H5V-11L15%20-21L22%20-14L12%20-5H25V5H12L22%2014L15%2021L5%2011V24H-5V11L-15%2021L-22%2014L-12%205H-25V-5H-12L-22%20-14L-15%20-21L-5%20-11Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <title>Ventas sin duplicados | EA Soluciones</title>
 <style>
 *{box-sizing:border-box}
@@ -12,7 +12,6 @@ header,main{width:min(90%,1170px);margin:auto}
 header,nav,.row,.summary,label,header strong,small{display:flex;align-items:center}
 header{padding:20px 0;border-bottom:1px solid #ffffff32;justify-content:space-between}
 header strong{gap:10px;letter-spacing:-.03em}
-header strong:before{content:'';width:22px;height:6px;background:linear-gradient(to right,#c2fc8d 70%,transparent 70%);transform:skew(-18deg);box-shadow:0 -9px #c2fc8d,0 9px #c2fc8d}
 nav{border:1px solid #ffffff45;border-radius:30px;padding:3px}
 a{color:inherit;text-decoration:none;padding:10px 15px;border-radius:25px;font:bold .84rem system-ui}
 a[aria-current]{background:#fff4ea;color:#261b30}
@@ -66,8 +65,10 @@ nav a{display:grid;place-items:center;min-width:44px;min-height:44px}
 @keyframes trace{50%{background:#62477b;transform:translateY(-4px)}}
 .run b{animation:trace .42s ease-in-out}.run div:nth-child(2) b{animation-delay:.23s}.run div:last-child b{animation-delay:.46s}
 }
+header .orbita{flex:none;display:block}
+@media(max-width:480px){header .orbita{width:36px;height:22px}}
 </style>
-<header><strong>EA Soluciones</strong><nav aria-label="Idioma"><a href="./" lang="es">ES</a><a href="?lang=en" lang="en">EN</a></nav></header>
+<header><strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="48" height="26" aria-hidden="true" class="orbita"><g transform="translate(18 146) scale(4.95)"><path transform="translate(13 0) skewX(-7)" fill-rule="evenodd" fill="#FFF7EC" d="M29 66C35 81 61 82 77 63L100 34C113 17 125 1 153 1Q202 1 202 51V99H174V89C158 107 119 104 105 74L124 52C125 83 174 82 174 51C174 24 142 19 126 40L99 75C82 97 66 102 48 102C19 102 -1 81 -1 52C-1 23 21 1 52 1C73 1 89 12 96 27L78 50L29 66ZM26 47L65 33C53 18 28 26 26 47Z"/><path transform="translate(230 -5) rotate(14) scale(.84)" fill="#FF572D" d="M-5 -24H5V-11L15 -21L22 -14L12 -5H25V5H12L22 14L15 21L5 11V24H-5V11L-15 21L-22 14L-12 5H-25V-5H-12L-22 -14L-15 -21L-5 -11Z"/></g></svg>EA Soluciones</strong><nav aria-label="Idioma"><a href="./" lang="es">ES</a><a href="?lang=en" lang="en">EN</a></nav></header>
 <main>
 <div class="intro"><small>Simulación de n8n</small>
 <h1>Cada venta cuenta <em>una sola vez.</em></h1>
