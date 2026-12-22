@@ -68,7 +68,8 @@ nav a{display:grid;place-items:center;min-width:44px;min-height:44px}
 header .orbita{flex:none;display:block}
 @media(max-width:480px){header .orbita{width:36px;height:22px}}
 </style>
-<header><strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="48" height="26" aria-hidden="true" class="orbita"><g transform="translate(18 146) scale(4.95)"><path transform="translate(13 0) skewX(-7)" fill-rule="evenodd" fill="#FFF7EC" d="M29 66C35 81 61 82 77 63L100 34C113 17 125 1 153 1Q202 1 202 51V99H174V89C158 107 119 104 105 74L124 52C125 83 174 82 174 51C174 24 142 19 126 40L99 75C82 97 66 102 48 102C19 102 -1 81 -1 52C-1 23 21 1 52 1C73 1 89 12 96 27L78 50L29 66ZM26 47L65 33C53 18 28 26 26 47Z"/><path transform="translate(230 -5) rotate(14) scale(.84)" fill="#FF572D" d="M-5 -24H5V-11L15 -21L22 -14L12 -5H25V5H12L22 14L15 21L5 11V24H-5V11L-15 21L-22 14L-12 5H-25V-5H-12L-22 -14L-15 -21L-5 -11Z"/></g></svg>EA Soluciones</strong><nav aria-label="Idioma"><a href="./" lang="es">ES</a><a href="?lang=en" lang="en">EN</a></nav></header>
+<link rel="stylesheet" href="../ea.css">
+<div class="ea-top"><div><a class="ea-brand" href=".././"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="48" height="26" aria-hidden="true" class="orbita"><g transform="translate(18 146) scale(4.95)"><path transform="translate(13 0) skewX(-7)" fill-rule="evenodd" fill="#FFF7EC" d="M29 66C35 81 61 82 77 63L100 34C113 17 125 1 153 1Q202 1 202 51V99H174V89C158 107 119 104 105 74L124 52C125 83 174 82 174 51C174 24 142 19 126 40L99 75C82 97 66 102 48 102C19 102 -1 81 -1 52C-1 23 21 1 52 1C73 1 89 12 96 27L78 50L29 66ZM26 47L65 33C53 18 28 26 26 47Z"/><path transform="translate(230 -5) rotate(14) scale(.84)" fill="#FF572D" d="M-5 -24H5V-11L15 -21L22 -14L12 -5H25V5H12L22 14L15 21L5 11V24H-5V11L-15 21L-22 14L-12 5H-25V-5H-12L-22 -14L-15 -21L-5 -11Z"/></g></svg><span>EA Soluciones</span></a><a class="ea-service ea-es" href=".././#servicios">Ver servicios</a><a class="ea-service ea-en" href="../en.html#servicios">Services</a><nav aria-label="Idioma"><a href="../n8n/" lang="es">ES</a><a href="../n8n/?lang=en" lang="en">EN</a></nav></div></div>
 <main>
 <div class="intro"><small>Simulación de n8n</small>
 <h1>Cada venta cuenta <em>una sola vez.</em></h1>
@@ -79,17 +80,18 @@ header .orbita{flex:none;display:block}
 <div><b id="removed">1</b><span>Avisos omitidos</span></div>
 <div><b id="total">2</b><span>Ventas en el reporte</span></div>
 </div>
-<label><input type="checkbox" checked><span>Repetir el aviso de la venta 01</span></label>
+<label><input type="checkbox"><span>Simular aviso duplicado</span></label>
 <div id="list"></div>
 <footer role="status"></footer>
 </section>
 <aside>Ejemplo con datos ficticios. La comparación se hace solo entre los avisos que ves aquí. No se guarda nada ni se conecta a una tienda.</aside>
-</main>
+</main><div class="ea-es"><div class="ea-end"><div><div><b>Conectamos tu tienda con un reporte que descarta avisos repetidos.</b><span>Consultas por Instagram · @easoluciones.ni</span></div><a class="ea-contact" href="https://www.instagram.com/easoluciones.ni/" target="_blank" rel="noreferrer">Consultar una integración ↗</a></div></div></div><div class="ea-en"><div class="ea-end"><div><div><b>We connect your store to a report that filters out duplicate notifications.</b><span>Instagram inquiries · @easoluciones.ni</span></div><a class="ea-contact" href="https://www.instagram.com/easoluciones.ni/" target="_blank" rel="noreferrer">Discuss an integration ↗</a></div></div></div>
 <script>
 const en=new URLSearchParams(location.search).get('lang')==='en';
 const el=s=>document.querySelector(s);
 el(en?'a[lang=en]':'a[lang=es]').setAttribute('aria-current','page');
 if(en){
+ document.querySelector('.ea-brand').href='../en.html';
  document.documentElement.lang='en';
  document.title='Prevent duplicate sales | EA Soluciones';
  el('nav').ariaLabel='Language';
@@ -99,7 +101,7 @@ if(en){
  el('#removed + span').textContent='Duplicates skipped';
  el('.summary div:first-child span').textContent='Notifications received';
  el('.summary div:last-child span').textContent='Sales in the report';
- el('label span').textContent='Repeat the notification for sale 01';
+ el('label span').textContent='Simulate a duplicate notification';
  el('aside').textContent='Sample data. Only the notifications shown here are compared. Nothing is saved or sent to a store.';
 }
 const sales=[['demo-01','2026-12-01',1995,'USD'],['demo-02','2026-12-02',825,'EUR']];

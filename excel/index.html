@@ -138,26 +138,25 @@ html:has(#visor[open]){overflow:hidden}
 }
 header .orbita{flex:none;display:block}
 @media(max-width:480px){header .orbita{width:36px;height:22px}}
+#quick-total{display:none}@media(max-width:760px){#quick-total{display:inline-block;font-size:1rem;letter-spacing:normal}}
 </style>
 <div class="cover">
-<header>
-<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="48" height="26" aria-hidden="true" class="orbita"><g transform="translate(18 146) scale(4.95)"><path transform="translate(13 0) skewX(-7)" fill-rule="evenodd" fill="#FFF7EC" d="M29 66C35 81 61 82 77 63L100 34C113 17 125 1 153 1Q202 1 202 51V99H174V89C158 107 119 104 105 74L124 52C125 83 174 82 174 51C174 24 142 19 126 40L99 75C82 97 66 102 48 102C19 102 -1 81 -1 52C-1 23 21 1 52 1C73 1 89 12 96 27L78 50L29 66ZM26 47L65 33C53 18 28 26 26 47Z"/><path transform="translate(230 -5) rotate(14) scale(.84)" fill="#FF572D" d="M-5 -24H5V-11L15 -21L22 -14L12 -5H25V5H12L22 14L15 21L5 11V24H-5V11L-15 21L-22 14L-12 5H-25V-5H-12L-22 -14L-15 -21L-5 -11Z"/></g></svg>EA Soluciones</div>
-<div class="header-tools"><div class="lang-switch" aria-label="Selector de idioma"><a href="index.html" aria-current="page">Español</a><a href="en.html">English</a></div><a href="Vista.png" data-scroll>Ver la hoja ↓</a>
-</div></header>
+<link rel="stylesheet" href="../ea.css">
+<div class="ea-top"><div><a class="ea-brand" href=".././"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="48" height="26" aria-hidden="true" class="orbita"><g transform="translate(18 146) scale(4.95)"><path transform="translate(13 0) skewX(-7)" fill-rule="evenodd" fill="#FFF7EC" d="M29 66C35 81 61 82 77 63L100 34C113 17 125 1 153 1Q202 1 202 51V99H174V89C158 107 119 104 105 74L124 52C125 83 174 82 174 51C174 24 142 19 126 40L99 75C82 97 66 102 48 102C19 102 -1 81 -1 52C-1 23 21 1 52 1C73 1 89 12 96 27L78 50L29 66ZM26 47L65 33C53 18 28 26 26 47Z"/><path transform="translate(230 -5) rotate(14) scale(.84)" fill="#FF572D" d="M-5 -24H5V-11L15 -21L22 -14L12 -5H25V5H12L22 14L15 21L5 11V24H-5V11L-15 21L-22 14L-12 5H-25V-5H-12L-22 -14L-15 -21L-5 -11Z"/></g></svg><span>EA Soluciones</span></a><a class="ea-service" href=".././#servicios">Ver servicios</a><nav aria-label="Idioma"><a href="../excel/" lang="es" aria-current="page">ES</a><a href="../excel/en.html" lang="en">EN</a></nav></div></div>
 <main>
 <div class="intro">
 <div class="label">Inventario en Excel</div>
 <h1>Inventario <em>al día.</em></h1>
 <p>Anotá cuántas unidades te quedan. Excel calcula cuántas comprar y cuánto cuesta reponerlas.</p>
 <div class="actions">
-<a class="download" href="Reposicion.xlsx" download><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Descargar Excel</a>
+<a class="download" href="Reposicion.xlsx" download><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Descargar ejemplo .xlsx</a>
 <a class="preview" href="Vista.png" aria-haspopup="dialog">Ampliar captura</a>
 </div>
 <small>Descargá el archivo .xlsx con datos de ejemplo.</small>
 </div>
 <article class="ticket" aria-label="Simulador de reposición">
 <div class="row"><span class="tag" id="mode">Ejemplo de compra</span><button id="reset" hidden>Reiniciar</button></div>
-<h2>Lista de compra</h2>
+<h2>Lista de compra <span id="quick-total"></span></h2>
 <p id="tip">Tres productos por debajo del objetivo.</p>
 <div class="items">
 <div class="head"><span>Producto</span><span>En tienda</span><span>Comprar</span></div>
@@ -180,7 +179,7 @@ header .orbita{flex:none;display:block}
 </div>
 <a href="Vista.png"><img src="Vista.png" width="2629" height="1622" alt="Ampliar la hoja original: 8 cafés, 4 cacaos y 12 leches. El té, el azúcar y la canela ya alcanzan el objetivo."></a>
 </section>
-<footer><b>EA Soluciones</b><span>Ejemplo de una tienda ficticia en Nicaragua</span></footer>
+<div class="ea-end"><div><div><b>Una hoja de inventario con tus productos, precios y niveles de reposición.</b><span>Consultas por Instagram · @easoluciones.ni</span></div><a class="ea-contact" href="https://www.instagram.com/easoluciones.ni/" target="_blank" rel="noreferrer">Cotizar mi hoja de Excel ↗</a></div></div>
 <dialog id="visor" aria-label="Lista de reposición en Excel">
   <div class="barra">
     <button id="zoom" aria-controls="lienzo">Ampliar</button>
@@ -192,7 +191,7 @@ header .orbita{flex:none;display:block}
 </dialog>
 <script>
 const get=id=>document.getElementById(id);
-document.querySelector('[data-scroll]').href='#hoja';
+
 const visor=get('visor'), lienzo=get('lienzo');
 function ajustar(grande){
   lienzo.classList.toggle('grande',grande);
@@ -243,7 +242,7 @@ function render(){
     units+=missing;total+=missing*p.cents;
   }
   get('units').textContent=units+(units===1?' unidad':' unidades');
-  get('amount').textContent='C$'+money.format(total/100);
+  get('quick-total').textContent=get('amount').textContent='C$'+money.format(total/100);
 }
 get('reset').onclick=()=>{for(const p of products)p.value=p.initial;render()};
 get('reset').hidden=false;

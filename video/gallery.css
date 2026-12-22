@@ -6,8 +6,10 @@ header{padding:16px 0;border-bottom:1px solid #514366}
 .brand{font-weight:700}
 a{color:#ffb99b;text-underline-offset:4px}
 header a{padding:10px 0}
-.bar{margin:clamp(24px,4vw,56px) 0;flex-wrap:wrap;gap:24px}
-h1{font-size:clamp(2.25rem,4.5vw,4rem);letter-spacing:-.055em;line-height:1.05;margin:0}
+.bar{margin:clamp(24px,3vw,40px) 0;flex-wrap:wrap;gap:24px}
+h1{font-size:clamp(2.25rem,4.5vw,3.5rem);letter-spacing:-.055em;line-height:1.05;margin:0}
+.brief{display:none}
+.cover img,.time{outline:1px solid #fff7ec30;outline-offset:-1px}
 button{background:transparent;color:inherit;cursor:pointer;font:inherit;border:none;padding:0}
 button:focus-visible,a:focus-visible{outline:3px solid #ffb99b;outline-offset:4px}
 [role=group]{justify-content:start;flex-wrap:wrap;gap:8px}
@@ -37,6 +39,7 @@ dialog.vertical{width:min(94%,calc(42dvh + 38px))}
 aside{padding-top:14px}
 aside p{margin:.55em 0}
 @media(max-width:760px){
+.wide{display:none}.brief{display:inline}
 section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
 .film:first-child{grid-column:1/-1}
 .film,.film:first-child{max-width:none}

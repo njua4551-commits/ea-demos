@@ -1,0 +1,62 @@
+.ea-top,.ea-end,.ea-home{font:16px/1.5 system-ui,sans-serif;color:#fff7ec;background:#190e30;text-align:left;letter-spacing:normal}
+.ea-top *,.ea-end *,.ea-home *{box-sizing:border-box}
+.ea-top>div,.ea-end>div,.ea-width{width:min(91%,1160px);margin:auto;display:flex;align-items:center;gap:22px}
+.ea-top{border-bottom:1px solid #ffffff32;position:relative;z-index:1}
+.ea-top>div{min-height:74px}
+.ea-top a,.ea-end a,.ea-home a,.ea-contact{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;color:inherit;text-decoration:none;padding:0;font:600 .95rem/1.3 system-ui,sans-serif;white-space:normal}
+.ea-top .ea-brand{margin-right:auto;font-weight:750;font-size:1.1rem;letter-spacing:-.04em}
+.ea-top nav{display:flex;gap:2px;padding:0}
+.ea-top nav a{width:44px;background:transparent;color:#fff7ec;border:none;border-radius:50%;font-size:.85rem}
+.ea-top nav a[aria-current=page]{background:#fff7ec;color:#190e30}
+.ea-top a:hover,.ea-home a:hover,.ea-end a:hover,.ea-contact:hover{text-decoration:underline;text-underline-offset:4px}
+.ea-top a:focus-visible,.ea-end a:focus-visible,.ea-home a:focus-visible,.ea-contact:focus-visible{outline:3px solid #f86d35;outline-offset:3px}
+.ea-top .ea-service{color:#ffb28f}
+.ea-end{padding:34px 0;border-top:1px solid #ffffff35;position:relative}
+.ea-end>div{justify-content:space-between}
+.ea-end b{display:block;font-size:1.2rem;max-width:42ch}
+.ea-end span{display:block;color:#e3daef;margin-top:5px;font-size:.94rem}
+.ea-end a,.ea-home .ea-primary,a.ea-contact{background:#ff885b;color:#190e30;padding:14px 21px;border-radius:28px;font-weight:720;text-align:center}
+.ea-demo{font:650 .92rem/1.5 system-ui,sans-serif;background:#f2edfc;color:#301e4d;text-align:center;padding:10px 14px}
+.ea-home{margin:0}
+.ea-intro{display:grid;grid-template-columns:1.24fr 1fr;gap:7%;padding:clamp(38px,5vw,76px) 0}
+.ea-home h1,.ea-home h2,.ea-home h3,.ea-home p{margin:0}
+.ea-home h1{font-size:clamp(2.8rem,5.2vw,4.9rem);line-height:1.02;letter-spacing:-.065em;text-wrap:balance}
+.ea-home h1 em{font-style:normal;color:#ff996f}
+.ea-home .ea-intro p{margin:24px 0 30px;color:#e3daef;font-size:clamp(1.05rem,1.5vw,1.26rem);max-width:42ch}
+.ea-intro .ea-links{display:flex;column-gap:23px;row-gap:8px;flex-wrap:wrap}
+.ea-home .ea-feature{display:block;position:relative;overflow:hidden;border-radius:24px;background:#c4450c}
+.ea-feature img{width:100%;display:block;aspect-ratio:1}
+.ea-feature span{position:absolute;inset:auto 0 0;padding:52px 22px 20px;background:linear-gradient(transparent,#220e1edb);display:flex;justify-content:space-between;align-items:center}
+.ea-feature i{font:normal 1rem/44px system-ui;border-radius:50%;background:#fff7ec;color:#190e30;text-align:center;width:44px}
+.ea-services{background:#fff8ef;color:#1c1230;padding:54px 0 64px}
+.ea-services .ea-width{display:block}
+.ea-services h2{font-size:clamp(2rem,4vw,3.45rem);letter-spacing:-.055em;line-height:1.1;margin-bottom:32px}
+.ea-services .ea-row{display:grid;grid-template-columns:56px 1fr 1.3fr auto;border-top:1px solid #cbc0ba;gap:24px;padding:25px 0;align-items:center}
+.ea-row svg{width:48px;height:48px;stroke:#903612;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.ea-row h3{font-size:clamp(1.3rem,2vw,1.65rem);letter-spacing:-.04em}
+.ea-row p{font-weight:430;color:#544c59;line-height:1.55}
+.ea-row span{color:#84310c;text-align:right;min-width:152px}
+.ea-home .ea-row:hover{text-decoration:none;background:#ffeedf}
+.ea-row:hover span{text-decoration:underline}
+html:lang(en) .ea-es,html:lang(es) .ea-en{display:none}
+@media(max-width:800px){
+ .ea-end>div{align-items:start;flex-direction:column;gap:14px}
+ .ea-home .ea-intro{grid-template-columns:1fr;gap:30px}
+ .ea-home .ea-feature{max-width:480px;width:100%;justify-self:center}
+ .ea-services .ea-row{grid-template-columns:38px 1fr;gap:8px 12px;justify-items:start;padding:20px 0}
+ .ea-row svg{width:34px;height:34px}
+ .ea-row span,.ea-row p{grid-column:2;text-align:left;min-width:0}
+ .ea-services{padding:36px 0}
+ .ea-services h2{margin-bottom:22px}
+}
+@media(max-width:600px){
+ .ea-top>div{gap:8px;min-height:64px;width:94%;flex-wrap:wrap}
+ .ea-top .ea-brand{font-size:.94rem;gap:5px}
+ .ea-brand svg{width:35px}
+ .ea-top .ea-service{font-size:.84rem}
+ .ea-home .ea-intro p{margin:16px 0 22px}
+}
+@media(max-width:385px){
+ .ea-top .ea-brand span{position:absolute;width:1px;height:1px;overflow:hidden}
+ .ea-top .ea-brand svg{width:46px}
+}

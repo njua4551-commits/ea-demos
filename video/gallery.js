@@ -26,3 +26,7 @@ modal.onclose = () => {
   player.removeAttribute('src');
   player.load();
 };
+if (location.hash === '#zuvo') {
+  films[0].focus();
+  films[0].click();
+}

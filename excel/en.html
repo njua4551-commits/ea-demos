@@ -138,26 +138,25 @@ html:has(#visor[open]){overflow:hidden}
 }
 header .orbita{flex:none;display:block}
 @media(max-width:480px){header .orbita{width:36px;height:22px}}
+#quick-total{display:none}@media(max-width:760px){#quick-total{display:inline-block;font-size:1rem;letter-spacing:normal}}
 </style>
 <div class="cover">
-<header>
-<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="48" height="26" aria-hidden="true" class="orbita"><g transform="translate(18 146) scale(4.95)"><path transform="translate(13 0) skewX(-7)" fill-rule="evenodd" fill="#FFF7EC" d="M29 66C35 81 61 82 77 63L100 34C113 17 125 1 153 1Q202 1 202 51V99H174V89C158 107 119 104 105 74L124 52C125 83 174 82 174 51C174 24 142 19 126 40L99 75C82 97 66 102 48 102C19 102 -1 81 -1 52C-1 23 21 1 52 1C73 1 89 12 96 27L78 50L29 66ZM26 47L65 33C53 18 28 26 26 47Z"/><path transform="translate(230 -5) rotate(14) scale(.84)" fill="#FF572D" d="M-5 -24H5V-11L15 -21L22 -14L12 -5H25V5H12L22 14L15 21L5 11V24H-5V11L-15 21L-22 14L-12 5H-25V-5H-12L-22 -14L-15 -21L-5 -11Z"/></g></svg>EA Soluciones</div>
-<div class="header-tools"><div class="lang-switch" aria-label="Selector de idioma"><a href="index.html">Español</a><a href="en.html" aria-current="page">English</a></div><a href="Vista-en.png" data-scroll>View the sheet ↓</a>
-</div></header>
+<link rel="stylesheet" href="../ea.css">
+<div class="ea-top"><div><a class="ea-brand" href="../en.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="48" height="26" aria-hidden="true" class="orbita"><g transform="translate(18 146) scale(4.95)"><path transform="translate(13 0) skewX(-7)" fill-rule="evenodd" fill="#FFF7EC" d="M29 66C35 81 61 82 77 63L100 34C113 17 125 1 153 1Q202 1 202 51V99H174V89C158 107 119 104 105 74L124 52C125 83 174 82 174 51C174 24 142 19 126 40L99 75C82 97 66 102 48 102C19 102 -1 81 -1 52C-1 23 21 1 52 1C73 1 89 12 96 27L78 50L29 66ZM26 47L65 33C53 18 28 26 26 47Z"/><path transform="translate(230 -5) rotate(14) scale(.84)" fill="#FF572D" d="M-5 -24H5V-11L15 -21L22 -14L12 -5H25V5H12L22 14L15 21L5 11V24H-5V11L-15 21L-22 14L-12 5H-25V-5H-12L-22 -14L-15 -21L-5 -11Z"/></g></svg><span>EA Soluciones</span></a><a class="ea-service" href="../en.html#servicios">Services</a><nav aria-label="Language"><a href="../excel/" lang="es">ES</a><a href="../excel/en.html" lang="en" aria-current="page">EN</a></nav></div></div>
 <main>
 <div class="intro">
 <div class="label">Inventory in Excel</div>
 <h1>Inventory <em>up to date.</em></h1>
 <p>Enter what’s on your shelves. Excel calculates how many units to order and what they’ll cost.</p>
 <div class="actions">
-<a class="download" href="Replenishment.xlsx" download><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Download Excel</a>
+<a class="download" href="Replenishment.xlsx" download><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Download sample .xlsx</a>
 <a class="preview" href="Vista-en.png" aria-haspopup="dialog">Enlarge preview</a>
 </div>
 <small>Download the .xlsx file with sample data.</small>
 </div>
 <article class="ticket" aria-label="Restocking simulator">
 <div class="row"><span class="tag" id="mode">Purchase example</span><button id="reset" hidden>Reset</button></div>
-<h2>Purchase list</h2>
+<h2>Purchase list <span id="quick-total"></span></h2>
 <p id="tip">Three products are below target.</p>
 <div class="items">
 <div class="head"><span>Product</span><span>In stock</span><span>Buy</span></div>
@@ -180,7 +179,7 @@ header .orbita{flex:none;display:block}
 </div>
 <a href="Vista-en.png"><img src="Vista-en.png" width="1754" height="1241" alt="Enlarge the original sheet: 8 coffees, 4 cocoas, and 12 milks. Tea, sugar, and cinnamon already meet their targets."></a>
 </section>
-<footer><b>EA Soluciones</b><span>Example from a fictional store in Nicaragua</span></footer>
+<div class="ea-end"><div><div><b>An inventory workbook with your products, prices and reorder levels.</b><span>Instagram inquiries · @easoluciones.ni</span></div><a class="ea-contact" href="https://www.instagram.com/easoluciones.ni/" target="_blank" rel="noreferrer">Request an Excel quote ↗</a></div></div>
 <dialog id="visor" aria-label="Excel restocking list">
   <div class="barra">
     <button id="zoom" aria-controls="lienzo">Enlarge</button>
@@ -192,7 +191,7 @@ header .orbita{flex:none;display:block}
 </dialog>
 <script>
 const get=id=>document.getElementById(id);
-document.querySelector('[data-scroll]').href='#hoja';
+
 const visor=get('visor'), lienzo=get('lienzo');
 function ajustar(grande){
   lienzo.classList.toggle('grande',grande);
@@ -243,7 +242,7 @@ function render(){
     units+=missing;total+=missing*p.cents;
   }
    get('units').textContent=units+(units===1?' unit':' units');
-  get('amount').textContent='C$'+money.format(total/100);
+  get('quick-total').textContent=get('amount').textContent='C$'+money.format(total/100);
 }
 get('reset').onclick=()=>{for(const p of products)p.value=p.initial;render()};
 get('reset').hidden=false;
