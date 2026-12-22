@@ -53,19 +53,32 @@ label{font-size:.88rem;padding:14px 9px}#list{padding:0 8px}
 .row strong{font-size:.73rem;padding:5px 6px}
 footer{font-size:.88rem;padding:13px}a{padding:11px 12px}
 }
+nav a{display:grid;place-items:center;min-width:44px;min-height:44px}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;padding:22px 0 17px}
+.summary div{position:relative}
+.summary div+div:before{content:"";position:absolute;top:29px;left:-50%;width:100%;height:2px;background:#a896bd}
+.summary b,.summary div:last-child b{position:relative;display:grid;place-items:center;width:60px;height:60px;border:2px solid currentColor;border-radius:17px;margin:0 auto 10px;background:#302742;font-size:2rem}
+.summary b{z-index:1}
+.summary div:nth-child(2) b{color:#e0c0ff}
+.summary span{display:block;line-height:1.35;max-width:14ch;margin:auto;padding:0 3px;text-wrap:balance}
+@media(max-width:420px){.summary span{font-size:clamp(.72rem,3.2vw,.83rem)}.summary b,.summary div:last-child b{width:50px;height:50px;font-size:1.7rem}.summary div+div:before{top:24px}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes trace{50%{background:#62477b;transform:translateY(-4px)}}
+.run b{animation:trace .42s ease-in-out}.run div:nth-child(2) b{animation-delay:.23s}.run div:last-child b{animation-delay:.46s}
+}
 </style>
 <header><strong>EA Soluciones</strong><nav aria-label="Idioma"><a href="./" lang="es">ES</a><a href="?lang=en" lang="en">EN</a></nav></header>
 <main>
 <div class="intro"><small>Simulación de n8n</small>
 <h1>Cada venta cuenta <em>una sola vez.</em></h1>
-<p>La tienda envió dos veces el aviso de la venta 01. Probá quitar el aviso repetido y mirá por qué el reporte sigue mostrando dos ventas.</p>
+<p>¿Qué pasa si la tienda envía el mismo aviso dos veces? n8n compara los números de venta y descarta los avisos repetidos antes de sumar los ingresos.</p>
 </div><section>
 <div class="summary">
 <div><b id="count">3</b><span>Avisos recibidos</span></div>
-<svg aria-hidden="true" viewBox="0 0 100 24"><path d="M1 12h96M86 2l11 10-11 10"/></svg>
+<div><b id="removed">1</b><span>Avisos omitidos</span></div>
 <div><b id="total">2</b><span>Ventas en el reporte</span></div>
 </div>
-<label><input type="checkbox" checked><span>Simular un segundo aviso de la venta 01</span></label>
+<label><input type="checkbox" checked><span>Repetir el aviso de la venta 01</span></label>
 <div id="list"></div>
 <footer role="status"></footer>
 </section>
@@ -81,10 +94,11 @@ if(en){
  el('nav').ariaLabel='Language';
  el('small').textContent='n8n simulation';
  el('h1').innerHTML='Count each sale <em>just once.</em>';
- el('p').textContent='The store sent the same notification twice for sale 01. Turn off the duplicate to see why the report still shows two sales.';
+ el('p').textContent='What if a store sends the same sale twice? n8n checks the sale numbers so the report only counts each sale once.';
+ el('#removed + span').textContent='Duplicates skipped';
  el('.summary div:first-child span').textContent='Notifications received';
  el('.summary div:last-child span').textContent='Sales in the report';
- el('label span').textContent='Simulate a second notification for sale 01';
+ el('label span').textContent='Repeat the notification for sale 01';
  el('aside').textContent='Sample data. Only the notifications shown here are compared. Nothing is saved or sent to a store.';
 }
 const sales=[['demo-01','2026-12-01',1995,'USD'],['demo-02','2026-12-02',825,'EUR']];
@@ -106,12 +120,19 @@ function render(){
   el('#list').append(row);
  }
  el('#count').textContent=rows.length;
+ el('#removed').textContent=rows.length-seen.size;
  el('#total').textContent=seen.size;
  el('footer').textContent=rows.length>seen.size
  ?(en?'n8n checks the sale numbers. Sale 01 is already in the report, so USD 19.95 is counted only once.':'n8n compara los números de venta. El 01 ya estaba en el reporte, así que los USD 19.95 se suman una sola vez.')
  :(en?'Both sale numbers are different. Both sales count.':'Los dos números de venta son distintos. Ambas ventas cuentan.');
 }
-el('input').onchange=render;
+el('input').onchange=()=>{
+ render();
+ const flow=el('.summary');
+ flow.classList.remove('run');
+ void flow.offsetWidth;
+ flow.classList.add('run');
+};
 render();
 </script>
 </html>

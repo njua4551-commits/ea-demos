@@ -124,6 +124,21 @@ html:has(#visor[open]){overflow:hidden}
  .item{padding:12px 0}.quantity button{min-height:44px}
 }
 @media(max-width:360px){.brand{font-size:.92rem;gap:5px}.lang-switch a{font-size:.77rem;padding:10px 6px}.head,.item{grid-template-columns:1fr 108px 48px}}
+.lang-switch a,.preview{min-height:44px;display:inline-flex;align-items:center}
+.quantity button{flex:0 0 44px}
+.head{font-size:.75rem;letter-spacing:.025em}
+@media(max-width:480px){
+.head,.item{grid-template-columns:minmax(0,1fr) 114px 56px}
+.head{font-size:.68rem;letter-spacing:0}
+.item b{overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+.head,.item{grid-template-columns:1fr 72px}
+.head span:first-child{display:none}
+.item b{grid-column:1/-1;text-align:left}
+.quantity{max-width:150px}
+.head span:nth-child(2){text-align:left}
+}
 </style>
 <div class="cover">
 <header>
