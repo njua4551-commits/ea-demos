@@ -46,8 +46,18 @@ body { margin:0; background:#f8f1e3; color:#39251d; font:16px/1.45 system-ui,san
 
 #share,.summary .copy {text-align:center;padding:13px 9px;border-radius:9px;min-height:46px;line-height:1.4}
 #share {background:#146144;color:white;text-decoration:none;font-weight:700;margin-top:16px}
-#share[href]:hover {background:#104b35;text-decoration:underline}
+#share,#order-chat button {font:inherit;font-weight:700;border:none;cursor:pointer;width:100%}
+#share:enabled:hover,#order-chat button:hover {background:#104b35;text-decoration:underline}
 #share:focus-visible {outline:3px solid #542d1e;outline-offset:3px}
-#share:not([href]) {background:#eae1d3;color:#6f594a}
+#share:disabled {background:#eae1d3;color:#6f594a;cursor:default}
+#order-chat {padding:0;border:0;border-radius:18px;background:#f3ecdf;color:#17362b;width:min(380px,92vw);max-height:90dvh;margin:auto;text-align:left;box-shadow:0 16px 60px #20170840}
+#order-chat::backdrop {background:#20170899}
+#order-chat header {background:#125844;color:white;padding:18px 20px;font:bold 19px/1.4 system-ui;display:block}
+#order-chat small {display:block;font:14px/1.5 system-ui}
+#chat-message {margin:24px 16px 24px auto;width:fit-content;max-width:88%;border-radius:14px 2px 14px 14px;padding:16px;background:#dcf8d7;box-shadow:0 2px 4px #172e221a;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.45 system-ui}
+#order-chat form {padding:16px;background:white;text-align:center}
+#order-chat #chat-note {font:15px/1.5 system-ui;color:#35483f;margin:0 0 12px}
+#order-chat button {background:#146144;color:white;padding:14px;border-radius:10px;min-height:48px}
+#order-chat button:focus-visible {outline:3px solid #542d1e;outline-offset:3px}
 .summary .copy {margin-top:8px;background:transparent;color:#783218;border:1px solid currentColor}
 .summary .copy:disabled {color:#705e51}

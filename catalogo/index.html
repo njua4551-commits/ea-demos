@@ -26,15 +26,20 @@
     <header class="hero">
 
       <small>Pedido de prueba</small><h1 id="shop-title"></h1>
-      <p>Sumá productos con +. Revisá el total y elegí cómo compartir el pedido.</p>
+      <p>Sumá productos con +. Revisá el total y mirá cómo quedaría el mensaje.</p>
     </header>
     <section class="items" id="items"></section>
     <section class="summary" aria-live="polite">
       <div class="total">Total: <span id="total">C$ 0.00</span></div>
       <p id="detail">Aún no has elegido productos.</p>
       <b class="ea-summary">Resumen del pedido</b><p id="lines" class="line"></p>
-      <p class="note">WhatsApp abre un borrador de prueba. Vos elegís el destinatario y si lo enviás.</p>
-      <a id="share" target="_blank" rel="noopener noreferrer" aria-disabled="true">Abrir en WhatsApp ↗</a><button class="copy" id="copy" type="button" disabled>Copiar resumen del pedido</button>
+      <p class="note">No se abre WhatsApp ni se envía ningún mensaje.</p>
+      <button id="share" type="button" aria-haspopup="dialog" aria-controls="order-chat" disabled>Ver chat simulado</button>
+      <dialog id="order-chat" aria-labelledby="chat-title" aria-describedby="chat-note">
+        <header id="chat-title">Café La Esquina<small>Chat simulado</small></header>
+        <div id="chat-message"></div>
+        <form method="dialog"><p id="chat-note">Solo es una vista previa. No se envió nada.</p><button autofocus>Volver al pedido</button></form>
+      </dialog><button class="copy" id="copy" type="button" disabled>Copiar resumen del pedido</button>
       <p id="confirmation" class="note" role="status"></p>
     </section>
   </main><div class="ea-end"><div><div><b>Hasta 15 productos con foto, precio y resumen para WhatsApp. ¿Qué vendés?</b><span>Consultas por Instagram · @easoluciones.ni</span></div><a class="ea-contact" href="https://www.instagram.com/easoluciones.ni/" target="_blank" rel="noreferrer">Cotizar mi catálogo ↗</a></div></div>
@@ -89,10 +94,11 @@
       document.getElementById("lines").textContent = getLines().join("\n");
       document.getElementById("copy").disabled = !total;
       const share = document.getElementById("share");
-      const draft = "Pedido de prueba · " + shop.name + "\n\n" + getLines().join("\n") + "\n\nTotal: " + money(total);
-      if (units) share.href = "https://wa.me/?text=" + encodeURIComponent(draft);
-      else share.removeAttribute("href");
-      share.setAttribute("aria-disabled", String(!units));
+      share.disabled = !units;
+      share.onclick = () => {
+        document.getElementById("chat-message").textContent = "Hola, quisiera pedir:\n\n" + getLines().join("\n") + "\n\nTotal: " + money(total);
+        document.getElementById("order-chat").showModal();
+      };
       document.querySelectorAll("[data-index]").forEach((button) => {
         button.onclick = () => {
           const index = Number(button.dataset.index);
