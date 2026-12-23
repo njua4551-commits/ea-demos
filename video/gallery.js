@@ -15,6 +15,8 @@ for (const film of films) film.onclick = () => {
   modal.querySelector('h2').textContent = title;
   player.setAttribute('aria-label', title);
   errorText.hidden = true;
+  const cover = film.querySelector('img');
+  if (cover) player.poster = cover.currentSrc || cover.src;
   player.src = film.dataset.src;
   modal.showModal();
   modal.scrollTop = 0;
@@ -24,6 +26,7 @@ player.onerror = () => { if (modal.open) errorText.hidden = false; };
 modal.onclose = () => {
   player.pause();
   player.removeAttribute('src');
+  player.removeAttribute('poster');
   player.load();
 };
 if (location.hash === '#zuvo') {
