@@ -43,3 +43,11 @@ body { margin:0; background:#f8f1e3; color:#39251d; font:16px/1.45 system-ui,san
  .price { font-size:.9rem }
  .qty { min-width:1.55rem }
 }
+
+#share,.summary .copy {text-align:center;padding:13px 9px;border-radius:9px;min-height:46px;line-height:1.4}
+#share {background:#146144;color:white;text-decoration:none;font-weight:700;margin-top:16px}
+#share[href]:hover {background:#104b35;text-decoration:underline}
+#share:focus-visible {outline:3px solid #542d1e;outline-offset:3px}
+#share:not([href]) {background:#eae1d3;color:#6f594a}
+.summary .copy {margin-top:8px;background:transparent;color:#783218;border:1px solid currentColor}
+.summary .copy:disabled {color:#705e51}
