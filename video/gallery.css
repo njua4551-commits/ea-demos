@@ -52,3 +52,10 @@ main{max-width:540px}
 }
 @media(max-width:360px){section{grid-template-columns:1fr}}
 @media(max-height:480px){dialog.vertical{width:min(94%,420px)}}
+@media(min-width:761px){
+ section:has(.film:first-child[hidden]){justify-content:center}
+}
+@media(prefers-reduced-motion:no-preference){
+ .play{transition:background .18s,transform .18s}
+ .film:is(:hover,:focus-visible) .play{transform:scale(1.09)}
+}

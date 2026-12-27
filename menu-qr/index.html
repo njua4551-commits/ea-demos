@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fffaf0">
   <!-- share:start -->
@@ -20,7 +21,7 @@
 <!-- share:end -->
 <title>Pedido de prueba en Comal de Oro</title>
   <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="../ea.css"><style>.categories{flex-wrap:wrap;gap:5px}.categories button{padding:9px 11px;min-height:44px}.modal-card{max-height:94dvh;overflow:auto}.modal-card .ea-contact{margin-top:12px}.app-shell{padding-bottom:36px}.ea-end{padding-bottom:104px}@media(max-width:580px){.hero{height:134px;padding:16px}.hero h1{font-size:29px}.pancake-art{max-width:39%}}</style></head>
+<link rel="stylesheet" href="../ea.css"></head>
 <body><div class="ea-top"><div><a class="ea-brand" href=".././"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="48" height="26" aria-hidden="true" class="orbita"><g transform="translate(18 146) scale(4.95)"><path transform="translate(13 0) skewX(-7)" fill-rule="evenodd" fill="#FFF7EC" d="M29 66C35 81 61 82 77 63L100 34C113 17 125 1 153 1Q202 1 202 51V99H174V89C158 107 119 104 105 74L124 52C125 83 174 82 174 51C174 24 142 19 126 40L99 75C82 97 66 102 48 102C19 102 -1 81 -1 52C-1 23 21 1 52 1C73 1 89 12 96 27L78 50L29 66ZM26 47L65 33C53 18 28 26 26 47Z"/><path transform="translate(230 -5) rotate(14) scale(.84)" fill="#FF572D" d="M-5 -24H5V-11L15 -21L22 -14L12 -5H25V5H12L22 14L15 21L5 11V24H-5V11L-15 21L-22 14L-12 5H-25V-5H-12L-22 -14L-15 -21L-5 -11Z"/></g></svg><span>EA Soluciones</span></a><a class="ea-service" href=".././#servicios">Ver servicios</a><nav aria-label="Idioma"><a href="../menu-qr/" lang="es" aria-current="page">ES</a><a href="../menu-qr/en/" lang="en">EN</a></nav></div></div><div class="ea-demo">Menú QR para pedidos por mesa · Demo de EA Soluciones</div>
   <main class="app-shell">
     <header class="topbar">
@@ -29,7 +30,7 @@
       </a>
       <div class="top-actions">
         <span class="table-pill">Mesa 1</span>
-        <button class="icon-button cart-button" id="cartOpen" type="button" aria-label="Abrir carrito"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h3l3 12h11l3-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><i id="cartBadge">0</i></button>
+        <button class="icon-button cart-button" id="cartOpen" aria-haspopup="dialog" aria-controls="drawer" type="button" aria-label="Abrir carrito"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h3l3 12h11l3-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><i id="cartBadge">0</i></button>
       </div>
     </header>
 
@@ -45,7 +46,7 @@
 
     <nav class="categories" aria-label="Categorías" id="categories"></nav>
     <section class="menu-section">
-      <div class="section-title"><h2 id="sectionTitle">PANQUEQUES</h2><span id="sectionCount"></span></div>
+      <div class="section-title"><h2 id="sectionTitle">PANQUEQUES</h2><span id="sectionCount" role="status"></span></div>
       <div id="menu" class="menu-list"></div>
     </section>
 
@@ -60,7 +61,7 @@
       <button class="upsell" type="button" data-category="Licuados">☕ ¿Algo de tomar? Ver licuados</button>
       <label class="note"><span>↗</span> Agregar una nota para cocina<textarea id="note" maxlength="120" placeholder="Ej: sin azúcar, por favor"></textarea></label>
       <div class="totals"><div>Subtotal <b id="subtotal">C$0.00</b></div><div>Servicio (5%) <b id="service">C$0.00</b></div><hr><strong>Total <b id="total">C$0.00</b></strong></div>
-      <div class="drawer-foot"><strong>Total del pedido <b id="footerTotal">C$0.00</b></strong><button id="sendOrder" class="primary" type="button">➤ &nbsp; Enviar simulado</button></div>
+      <div class="drawer-foot"><strong>Total del pedido <b id="footerTotal" aria-live="polite">C$0.00</b></strong><button id="sendOrder" class="primary" type="button">➤ &nbsp; Enviar simulado</button></div>
     </section>
   </aside>
 

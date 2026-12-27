@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- share:start -->
 <meta name="description" content="Elegí cantidades y prepará un resumen para WhatsApp con el catálogo de un café ficticio.">
@@ -25,12 +26,33 @@
   <main class="wrap">
     <header class="hero">
 
-      <small>Pedido de prueba</small><h1 id="shop-title"></h1>
+      <small>Pedido de prueba</small><h1 id="shop-title">Café La Esquina</h1>
       <p>Sumá productos con +. Revisá el total y mirá cómo quedaría el mensaje.</p>
     </header>
-    <section class="items" id="items"></section>
-    <section class="summary" aria-live="polite">
-      <div class="total">Total: <span id="total">C$ 0.00</span></div>
+    <section class="items" id="items">
+      <article class="item" data-cents="12550">
+        <div>
+          <h2>Pan de canela</h2><p class="price">C$ 125.50</p>
+          <div class="controls">
+            <button class="round" type="button" data-index="0" data-delta="-1" aria-label="Quitar una unidad: Pan de canela" aria-disabled="true">−</button>
+            <span class="qty">0</span>
+            <button class="round" type="button" data-index="0" data-delta="1" aria-label="Agregar una unidad: Pan de canela">+</button>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-cents="4000">
+        <div>
+          <h2>Café de olla</h2><p class="price">C$ 40.00</p>
+          <div class="controls">
+            <button class="round" type="button" data-index="1" data-delta="-1" aria-label="Quitar una unidad: Café de olla" aria-disabled="true">−</button>
+            <span class="qty">0</span>
+            <button class="round" type="button" data-index="1" data-delta="1" aria-label="Agregar una unidad: Café de olla">+</button>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="summary">
+      <div class="total" role="status">Total: <span id="total">C$ 0.00</span></div>
       <p id="detail">Aún no has elegido productos.</p>
       <b class="ea-summary">Resumen del pedido</b><p id="lines" class="line"></p>
       <p class="note">No se abre WhatsApp ni se envía ningún mensaje.</p>
@@ -43,85 +65,6 @@
       <p id="confirmation" class="note" role="status"></p>
     </section>
   </main><div class="ea-end"><div><div><b>Hasta 15 productos con foto, precio y resumen para WhatsApp. ¿Qué vendés?</b><span>Consultas por Instagram · @easoluciones.ni</span></div><a class="ea-contact" href="https://www.instagram.com/easoluciones.ni/" target="_blank" rel="noreferrer">Cotizar mi catálogo ↗</a></div></div>
-  <script>
-    const shop = {
-      name: "Café La Esquina",
-      products: [
-        { name: "Pan de canela", price: 12550 },
-        { name: "Café de olla", price: 4000 }
-      ]
-    };
-    const quantities = shop.products.map(() => 0);
-    const money = (cents) => "C$ " + (cents / 100).toLocaleString("es-NI", {
-      minimumFractionDigits: 2, maximumFractionDigits: 2
-    });
-    const getLines = () => shop.products.map((product, index) =>
-      quantities[index] ? quantities[index] + " × " + product.name + " — " +
-        money(product.price * quantities[index]) : "").filter(Boolean);
-    function draw() {
-      document.getElementById("shop-title").textContent = shop.name;
-      const items = document.getElementById("items");
-      const focused = items.contains(document.activeElement) ? document.activeElement.dataset : null;
-      items.replaceChildren();
-      document.getElementById("confirmation").textContent = "";
-      shop.products.forEach((product, index) => {
-        const item = document.createElement("article");
-        item.className = "item";
-        item.innerHTML = `<div>
-          <h2></h2><p class="price"></p><div class="controls">
-            <button class="round" type="button" data-index="${index}" data-delta="-1"
-              aria-label="Quitar una unidad">−</button>
-            <span class="qty" aria-label="Cantidad"></span>
-            <button class="round" type="button" data-index="${index}" data-delta="1"
-              aria-label="Agregar una unidad">+</button>
-          </div>
-        </div>`;
-        item.querySelector("h2").textContent = product.name;
-        item.querySelector(".price").textContent = money(product.price);
-        item.querySelector(".qty").textContent = quantities[index];
-        item.querySelectorAll("button").forEach(control => {
-          control.setAttribute("aria-label", control.getAttribute("aria-label") + ": " + item.querySelector("h2").textContent);
-        });
-        items.append(item);
-      });
-      const total = shop.products.reduce((sum, product, index) =>
-        sum + product.price * quantities[index], 0);
-      const units = quantities.reduce((sum, quantity) => sum + quantity, 0);
-      if (focused) items.querySelector(`[data-index="${focused.index}"][data-delta="${focused.delta}"]`)?.focus({preventScroll:true});
-      document.getElementById("total").textContent = money(total);
-      document.getElementById("detail").textContent = units
-        ? units + (units === 1 ? " unidad" : " unidades") : "Aún no has elegido productos.";
-      document.getElementById("lines").textContent = getLines().join("\n");
-      document.getElementById("copy").disabled = !total;
-      const share = document.getElementById("share");
-      share.disabled = !units;
-      share.onclick = () => {
-        document.getElementById("chat-message").textContent = "Hola, quisiera pedir:\n\n" + getLines().join("\n") + "\n\nTotal: " + money(total);
-        document.getElementById("order-chat").showModal();
-      };
-      document.querySelectorAll("[data-index]").forEach((button) => {
-        button.onclick = () => {
-          const index = Number(button.dataset.index);
-          quantities[index] = Math.max(0, quantities[index] + Number(button.dataset.delta));
-          draw();
-        };
-      });
-    }
-    document.getElementById("copy").onclick = async () => {
-      const total = shop.products.reduce((sum, product, index) =>
-        sum + product.price * quantities[index], 0);
-      const text = "Pedido de " + shop.name + "\n\n" + getLines().join("\n") +
-        "\n\nTotal: " + money(total);
-      try {
-        await navigator.clipboard.writeText(text);
-        document.getElementById("confirmation").textContent =
-          "Resumen copiado. No se abrió WhatsApp ni se contactó a nadie.";
-      } catch {
-        document.getElementById("confirmation").textContent =
-          "No se pudo copiar; selecciona el resumen visible y cópialo manualmente.";
-      }
-    };
-    draw();
-  </script>
+  <script src="order.js"></script>
 </body>
 </html>

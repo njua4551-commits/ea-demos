@@ -61,3 +61,8 @@ body { margin:0; background:#f8f1e3; color:#39251d; font:16px/1.45 system-ui,san
 #order-chat button:focus-visible {outline:3px solid #542d1e;outline-offset:3px}
 .summary .copy {margin-top:8px;background:transparent;color:#783218;border:1px solid currentColor}
 .summary .copy:disabled {color:#705e51}
+.round[aria-disabled=true],.round[aria-disabled=true]:hover{color:#756558;background:#f4eddf;border-color:#d9cbb7;cursor:default}
+.qty,.price{font-variant-numeric:tabular-nums}
+.item:has([aria-disabled=false]) h2{color:#13654a}
+.summary .line:not(:empty){border-top:1px dashed #baa48c;padding-top:10px}
+@media(max-width:360px){.item>div{column-gap:5px}.item h2{font-size:1rem}}

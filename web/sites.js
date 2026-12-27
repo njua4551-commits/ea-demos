@@ -29,16 +29,18 @@ if(date){
   const departure = one('#end');
   if(departure){
     const room = one('#room');
-    const update = () => {
+    const update = (event) => {
       if(date.value){
         departure.min = dayAfter(date.value);
-        if(departure.value && departure.value<=date.value) departure.value=dayAfter(date.value,2);
+        if(event?.target === date && departure.value && departure.value<=date.value) {
+          departure.value=dayAfter(date.value,2);
+        }
       }
       const nights = (departure.valueAsNumber-date.valueAsNumber)/86400000;
-      one('output').textContent = nights>0 ? `${nights} ${nights===1?tr('noche','night'):tr('noches','nights')} · US$${nights*Number(room.value)}` : '';
+      one('output').textContent = nights>0 && date.validity.valid ? `${nights} ${nights===1?tr('noche','night'):tr('noches','nights')} · US$${nights*Number(room.value)}` : '';
     };
     departure.value=dayAfter(date.value,2);
-    for(const el of [date,departure,room])el.onchange=update;
+    for(const el of [date,departure,room])el.oninput=update;
     many('[data-room]').forEach(btn=>btn.onclick=()=>{
       result.hidden=true;
       panel.hidden=false;
@@ -50,6 +52,7 @@ if(date){
     panel.onsubmit = event => {
       event.preventDefault();
       update();
+      if(!panel.reportValidity())return;
       finish(`${room.selectedOptions[0].text.split(' ·')[0]} · ${formatted(date)} – ${formatted(departure)}\n${one('output').textContent}\n${tr('No se reservó ninguna habitación.','No room was booked.')}`);
     };
   }else{
@@ -86,8 +89,11 @@ if(one('#cart')){
       count+=qty;sum+=price;
       const line=document.createElement('div');
       line.className='line';
-      line.innerHTML=`<strong>${name} · US$${price}</strong><button aria-label="${tr('Quitar','Remove')} ${name}">−</button><span>${qty}</span><button aria-label="${tr('Agregar','Add')} ${name}">+</button>`;
+      line.innerHTML='<strong></strong><button>−</button><span></span><button>+</button>';
+      line.querySelector('strong').textContent=`${name} · US$${price}`;
+      line.querySelector('span').textContent=qty;
       line.querySelectorAll('button').forEach((b,j)=>{
+        b.ariaLabel=`${j ? tr('Agregar','Add') : tr('Quitar','Remove')} ${name}`;
         b.id=`qty-${i}-${j}`;
         b.onclick=()=>{
           quantities[i]+=j?1:-1;
@@ -110,10 +116,11 @@ if(one('#cart')){
     panel.hidden=false;
     quantities[Number(btn.dataset.buy)]++;
     render();
+    one('#cart').focus({preventScroll:true});
     one('#cart').scrollIntoView({block:'nearest'});
   });
   checkout.onclick=()=>{
-    finish([...many('.line strong').map(x=>x.textContent),total.textContent,tr('No se realizó ningún cargo.','No payment was taken.')].join('\n'));
+    finish([...many('.line').map(row=>`${row.querySelector('span').textContent} × ${row.querySelector('strong').textContent}`),total.textContent,tr('No se realizó ningún cargo.','No payment was taken.')].join('\n'));
     quantities.fill(0);
     render();
   };
