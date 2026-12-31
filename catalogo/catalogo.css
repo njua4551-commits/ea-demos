@@ -47,7 +47,7 @@ body { margin:0; background:#f8f1e3; color:#39251d; font:16px/1.45 system-ui,san
 #share,.summary .copy {text-align:center;padding:13px 9px;border-radius:9px;min-height:46px;line-height:1.4}
 #share {background:#146144;color:white;text-decoration:none;font-weight:700;margin-top:16px}
 #share,#order-chat button {font:inherit;font-weight:700;border:none;cursor:pointer;width:100%}
-#share:enabled:hover,#order-chat button:hover {background:#104b35;text-decoration:underline}
+#share:enabled:hover,#order-chat button:hover {background:#104b35}
 #share:focus-visible {outline:3px solid #542d1e;outline-offset:3px}
 #share:disabled {background:#eae1d3;color:#6f594a;cursor:default}
 #order-chat {padding:0;border:0;border-radius:18px;background:#f3ecdf;color:#17362b;width:min(380px,92vw);max-height:90dvh;margin:auto;text-align:left;box-shadow:0 16px 60px #20170840}

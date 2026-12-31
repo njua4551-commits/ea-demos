@@ -8,7 +8,6 @@
 .ea-top nav{display:flex;gap:2px;padding:0}
 .ea-top nav a{width:44px;background:transparent;color:#fff7ec;border:none;border-radius:50%;font-size:.85rem}
 .ea-top nav a[aria-current=page]{background:#fff7ec;color:#190e30}
-.ea-top a:hover,.ea-home a:hover,.ea-end a:hover,.ea-contact:hover{text-decoration:underline;text-underline-offset:4px}
 .ea-top a:focus-visible,.ea-end a:focus-visible,.ea-home a:focus-visible,.ea-contact:focus-visible{outline:3px solid #f86d35;outline-offset:3px}
 .ea-top .ea-service{color:#ffb28f}
 .ea-end{padding:34px 0;border-top:1px solid #ffffff35;position:relative}
@@ -56,7 +55,6 @@ html:lang(en) .ea-es,html:lang(es) .ea-en{display:none}
 .ea-preview>span{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:17px 20px;border-top:1px solid #190e3026}
 .ea-preview b{font-size:1.14rem;letter-spacing:-.03em}
 .ea-home .ea-preview:hover,.ea-home .ea-row:hover{text-decoration:none}
-.ea-preview:hover span span,.ea-row:hover span{text-decoration:underline;text-underline-offset:4px}
 .ea-switch button:focus-visible,.ea-home .ea-preview:focus-visible{outline:3px solid white;outline-offset:6px}
 .ea-services{background:#fff8ef;color:#201430;padding:clamp(40px,5vw,72px) 0}
 .ea-services .ea-width{display:block}

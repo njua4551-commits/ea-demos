@@ -60,6 +60,5 @@ nav a{display:grid;place-items:center;min-width:44px;min-height:44px}
 header .orbita{flex:none;display:block}
 @media(max-width:480px){header .orbita{width:36px;height:22px}}
 label:has(input:checked){color:#6b2b13;background:#ffecdf;border-radius:10px}
-label:hover{text-decoration:underline;text-underline-offset:4px}
 input:focus-visible{outline:3px solid #713e83;outline-offset:3px}
 .summary:has(+ label input:checked) #removed{background:#ffb39a;border-color:#ffb39a;color:#301d35}
